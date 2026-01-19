@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoldForMyStudent — În construcție</title>
+  <meta name="description" content="GoldForMyStudent — site în construcție. Revenim în curând." />
+  <meta name="theme-color" content="#0b0f14" />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1724;
+      --text:#e9eef7;
+      --muted:#a7b3c7;
+      --gold:#f5c84b;
+      --gold2:#ffdd77;
+      --line:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 20%, rgba(245,200,75,.18), transparent 55%),
+        radial-gradient(900px 600px at 85% 80%, rgba(255,221,119,.12), transparent 55%),
+        linear-gradient(180deg, #070a0f, var(--bg));
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .wrap{
+      width:min(960px, 100%);
+      display:grid;
+      gap:18px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:28px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width: 260px;
+    }
+    .logo{
+      width:46px;height:46px;
+      border-radius:14px;
+      background: radial-gradient(circle at 30% 30%, var(--gold2), var(--gold));
+      box-shadow: 0 10px 30px rgba(245,200,75,.25);
+      display:grid;
+      place-items:center;
+      color:#1b1404;
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height:1.15;
+    }
+    .tag{
+      color: var(--muted);
+      font-size:14px;
+      margin-top:4px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      color: var(--gold2);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      background: rgba(245,200,75,.06);
+      white-space:nowrap;
+    }
+    .hero{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size: 15px;
+      line-height:1.6;
+      max-width: 70ch;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    input, button{
+      font: inherit;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      padding:12px 14px;
+      outline:none;
+    }
+    input{
+      min-width: 260px;
+      flex: 1 1 260px;
+    }
+    input::placeholder{color: rgba(167,179,199,.75)}
+    button{
+      cursor:pointer;
+      background: linear-gradient(180deg, rgba(245,200,75,.28), rgba(245,200,75,.12));
+      border-color: rgba(245,200,75,.35);
+      color: var(--text);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    button:hover{filter: brightness(1.05)}
+    .small{
+      margin-top:10px;
+      color: rgba(167,179,199,.9);
+      font-size: 12.5px;
+    }
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color: rgba(167,179,199,.85);
+      font-size: 12px;
+      padding: 0 6px;
+    }
+    a{color: var(--gold2); text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top">
+        <div class="brand">
+          <div class="logo">G</div>
+          <div>
+            <h1>GoldForMyStudent</h1>
+            <div class="tag">În construcție • Revenim în curând</div>
+          </div>
+        </div>
+        <div class="pill">🚧 Coming soon</div>
+      </div>
+
+      <div class="hero">
+        <p>
+          Lucrăm la site și îl pregătim pentru lansare. Dacă vrei să afli primul când e gata,
+          lasă-ne emailul și te anunțăm.
+        </p>
+
+        <!-- IMPORTANT: acesta e doar UI. Pentru trimitere reală, conectează la un backend / form service. -->
+        <form class="row" onsubmit="return subscribe(event)">
+          <input id="email" type="email" placeholder="nume@email.com" autocomplete="email" required />
+          <button type="submit">Anunță-mă</button>
+        </form>
+
+        <div class="small" id="msg" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="year"></span> GoldForMyStudent</div>
+      <div>
+        Contact: <a href="mailto:contact@goldformystudent.com">contact@goldformystudent.com</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function subscribe(e){
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("msg");
+
+      // Demo only (fără backend)
+      msg.textContent = "Mulțumim! Te vom anunța la " + email + " când lansăm.";
+      msg.style.color = "rgba(233,238,247,.95)";
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
